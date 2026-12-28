@@ -81,7 +81,7 @@ def page_facts(name: str) -> dict:
 
 def repo_files() -> list[str]:
     out = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "--cached", "--others", "--exclude-standard"],
+        ["git", "-C", str(ROOT), "ls-files"],  # tracked files only: the catalog is public
         capture_output=True, text=True, encoding="utf-8", check=True,
     ).stdout.splitlines()
     return sorted(

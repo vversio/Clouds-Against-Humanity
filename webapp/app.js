@@ -25,6 +25,15 @@ const state = Object.assign(
   (() => { try { return JSON.parse(localStorage.getItem("cah-labs")) || {}; } catch { return {}; } })(),
 );
 const save = () => { try { localStorage.setItem("cah-labs", JSON.stringify(state)); } catch { /* private mode: progress lasts until the tab closes */ } };
+// Another tab may have saved since: take its progress and notes first, or the next save here would erase them.
+function pull() {
+  try {
+    const { done, at, notes, last } = JSON.parse(localStorage.getItem("cah-labs"));
+    Object.assign(state, { done, at, notes, last });
+  } catch { return; } // nothing saved yet, or no storage
+  const box = $("#notes"), text = box && (state.notes[lab.path] || "");
+  if (box && box.value !== text) box.value = text;
+}
 const applyTheme = () => { document.documentElement.style.colorScheme = state.theme || "light dark"; };
 const isDark = () => (state.theme ? state.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
 
@@ -304,7 +313,7 @@ async function showLab(path, id, at) {
   const mine = ++visit;
   if (lab?.path !== path) {
     let md;
-    try { md = await fetchText(path); } catch (err) { if (mine === visit) showError(err.message); return; }
+    try { md = await fetchText(path); } catch (err) { if (mine === visit) { lab = null; showError(err.message); } return; }
     if (mine !== visit) return; // a newer click won
     lab = { id, path, ...toSteps(md) };
     lab.name = id ? page(id).title : lab.title || path;
@@ -559,6 +568,8 @@ document.addEventListener("click", e => {
     document.body.classList.remove("no-bench");
     return drawBench();
   }
+  // On a small screen the workbench covers the lesson, so a link inside it has to uncover the page it opens.
+  if (innerWidth <= 900 && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest('#panel a[href^="#/"]')) { state.bench = false; save(); }
   // The hash does not change when the reader clicks the step already open, so no route event fires.
   const same = e.target.closest('a[href^="#/"]');
   if (same && same.getAttribute("href") === location.hash) route();
@@ -634,6 +645,8 @@ function route() {
 
 async function start() {
   applyTheme();
+  addEventListener("storage", pull);
+  addEventListener("pageshow", pull); // a page restored by the Back button missed the storage events
   try {
     if (!window.marked || !window.DOMPurify || !window.hljs) throw new Error("The Markdown libraries did not load from cdn.jsdelivr.net. Check your connection, then reload.");
     hljs.registerAliases(["hcl", "terraform", "tf", "rego", "promql", "nft", "example", "conf"], { languageName: "ini" });
