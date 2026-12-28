@@ -86,7 +86,8 @@ def repo_files() -> list[str]:
     ).stdout.splitlines()
     return sorted(
         f for f in set(out)
-        if not f.startswith(("webapp/", "docs/wiki/")) and Path(f).suffix not in BINARY and (ROOT / f).is_file()
+        # GitHub Pages never serves .github/, so links to it go to github.com instead.
+        if not f.startswith(("webapp/", "docs/wiki/", ".github/")) and Path(f).suffix not in BINARY and (ROOT / f).is_file()
     )
 
 

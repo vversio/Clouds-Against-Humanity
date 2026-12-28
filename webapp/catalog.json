@@ -20186,14 +20186,6 @@
 }
 },
 "files": [
-".github/ISSUE_TEMPLATE/command-failed.yml",
-".github/ISSUE_TEMPLATE/config.yml",
-".github/ISSUE_TEMPLATE/lesson-feedback.yml",
-".github/ISSUE_TEMPLATE/question.yml",
-".github/ISSUE_TEMPLATE/topic-request.yml",
-".github/workflows/ci.yml",
-".github/workflows/growth-chart.yml",
-".github/workflows/wiki.yml",
 ".gitignore",
 ".nojekyll",
 ".spacelift/config.yml",
