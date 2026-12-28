@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' https: data:; object-src 'none'; base-uri 'none'">
+<title>Clouds Against Humanity labs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='17' height='24' rx='3' fill='%23111' transform='rotate(-10 12 15)'/%3E%3Crect x='12' y='6' width='16' height='23' rx='3' fill='%23fff' stroke='%23111' stroke-width='2' transform='rotate(8 20 17)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha256-Pn59f+s+XVjLbIBPaKtcJMx+XrYnD9bly7kSRzkhfQw=" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js" integrity="sha256-Q5OwCiVQdTzn6itUA0+I2aB1kkKvnSjEMVgj7lKq9Pk=" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/highlight.min.js" integrity="sha256-BjBKXeHT+ltdQCnmA2sIPQYenwI/J+HunMA6UE+pKro=" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/languages/powershell.min.js" integrity="sha256-nLwkevgGIoc1WwO7c63Q0JB51fY50OB0u8DuzfFEW3s=" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.13.0/languages/nginx.min.js" integrity="sha256-h98wMq5Rdc7pmlEXzQmpHfJIZUzeTzfQ7+Y4IENAuFk=" crossorigin="anonymous"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="app"><p class="loading">Loading the labs</p></div>
+<dialog id="search" aria-label="Search labs">
+  <form method="dialog">
+    <input type="search" id="q" placeholder="Search labs and headings" aria-label="Search labs and headings" autocomplete="off">
+    <button class="btn ghost">Close</button>
+  </form>
+  <div id="results" aria-live="polite"></div>
+</dialog>
+<noscript>This app needs JavaScript. The same lessons are readable in docs/wiki/.</noscript>
+</body>
+</html>

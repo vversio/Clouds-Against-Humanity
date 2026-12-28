@@ -106,6 +106,16 @@ Stars measure attention, not use, but the project is young enough that the curve
 
 ![Hand-drawn style chart: cumulative stars and forks since the repository was created, and weekly merged pull requests and closed issues](https://raw.githubusercontent.com/ChiefGyk3D/Clouds-Against-Humanity/metrics/repo-growth.png)
 
+## Read it as an interactive course
+
+`webapp/` shows the wiki as learning paths and step-by-step labs, with the commands, the repository files, your notes and the glossary beside each step. It reads the pages in `docs/wiki/` directly and takes its order from `docs/wiki/_nav/`. You need Python 3.10 or later and git, and an internet connection for the three pinned display libraries:
+
+```bash
+python webapp/serve.py
+```
+
+It opens `http://127.0.0.1:8765/webapp/`, on your own computer only. Progress and notes stay in that browser. After a wiki change, `python webapp/serve.py --build` refreshes `webapp/catalog.json`; a test fails when it is stale. The app is static, so GitHub Pages can also serve it from the repository root at `/webapp/`.
+
 ## Layout
 
 ```
@@ -147,6 +157,7 @@ Clouds-Against-Humanity/
   scripts/gen-wiki.sh                      writes the wiki pages and copies docs/wiki/images from docs/wiki (the Wiki workflow publishes them)
   scripts/strip_png_metadata.py            removes text, EXIF and time chunks from wiki screenshots (--check fails when any remain)
   scripts/demo_monitoring.sh               runs the synthetic multi-site monitoring demo in labs/demo-monitoring (up, down, silent-site, test, screenshots)
+  webapp/                                  the lessons as an interactive course: learning paths, step-by-step labs, saved progress (python webapp/serve.py)
   tests/                                   pytest for the cost gate, settings, module policy, secret separation, the hook, the wiki and more
   .spacelift/config.yml                    which secrets each stack loads
   .github/workflows/ci.yml                 GYST callers only (tofu, python, security) + CI green
